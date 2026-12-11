@@ -32,16 +32,8 @@ public class EdiDocumentsController(IDocumentStore store, ILogger<EdiDocumentsCo
                 {
                     doc.EdiDocId,
                     SizeOfLargestPageBlockByCheckIdentifier = doc.CheckIdentifier.ToDictionary(kvp => kvp.Key,
-                                kvp => kvp.Value.InverseSelectMany((lastPage, currentPage) => 2 >= currentPage - lastPage)
-                            .Select(ps =>
-                            {
-                                var l = ps.ToList();
-                                return l.Max() - l.Min() + 1;
-                            })
-                            .Max())
-                }
-
-                )
+                                kvp => CheckIdentifierPageBlocks.FindLargestBlock(kvp.Value)?.PageCount ?? 0)
+                })
                 .SelectMany(g => g.SizeOfLargestPageBlockByCheckIdentifier.Select(b => new { g.EdiDocId, CheckIdentifier = b.Key, LargestPageBlock = b.Value }))
                 .GroupBy(g => g.CheckIdentifier)
                 .ToDictionary(g => g.Key, g => g.ToDictionary(g2 => g2.EdiDocId, g2 => g2.LargestPageBlock));
@@ -207,25 +199,20 @@ public class EdiDocumentsController(IDocumentStore store, ILogger<EdiDocumentsCo
                 return BadRequest("The edi document does not contain the requested check identifier!");
             }
 
-            var consecutivePages = pages
-                .InverseSelectMany((lastPage, currentPage) => 2 >= currentPage - lastPage)
-                .Select(ps => ps.ToList())
-                .OrderByDescending(ps => ps.Count())
-                .FirstOrDefault();
-
-            if (consecutivePages == null || consecutivePages.Count == 0)
+            var largestBlock = CheckIdentifierPageBlocks.FindLargestBlock(pages);
+            if (largestBlock == null)
             {
                 return BadRequest("unknown error");
             }
 
             var reader = new PdfReader(fullPdf.Stream);
-            int firstPage = consecutivePages.Min();
+            int firstPage = largestBlock.Value.FirstPage;
             if (firstPage < 0)
             {
                 return BadRequest($"Error! The starting page {firstPage} is less than 0.");
             }
 
-            int lastPage = consecutivePages.Max();
+            int lastPage = largestBlock.Value.LastPage;
             if (lastPage > reader.NumberOfPages)
             {
                 return base.BadRequest($"Error! The end page {lastPage} is behind the last page {reader.NumberOfPages}.");
