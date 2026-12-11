@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk.Web">
 
 	<PropertyGroup>
-		<TargetFramework>net10.0</TargetFramework>
+		<TargetFramework>net11.0</TargetFramework>
 		<Nullable>enable</Nullable>
 		<ImplicitUsings>enable</ImplicitUsings>
 		<SpaRoot>..\edienergyviewer.client</SpaRoot>
@@ -15,20 +15,20 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<PackageReference Include="iTextSharp" Version="5.5.13.6" />
-		<PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.14" />
+		<PackageReference Include="iTextSharp" Version="5.5.13.7" />
+		<PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="11.0.1" />
 		<PackageReference Include="Microsoft.AspNetCore.SpaProxy">
-			<Version>10.0.14</Version>
+			<Version>11.0.1</Version>
 		</PackageReference>
-		<PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" Version="10.0.14" />
-		<PackageReference Include="Microsoft.Extensions.ApiDescription.Server" Version="10.0.14">
+		<PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" Version="11.0.1" />
+		<PackageReference Include="Microsoft.Extensions.ApiDescription.Server" Version="11.0.1">
 			<PrivateAssets>all</PrivateAssets>
 			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 		</PackageReference>
-		<PackageReference Include="NLog.Web.AspNetCore" Version="6.2.2" />
-		<PackageReference Include="RavenDB.Client" Version="7.2.7" />
-		<PackageReference Include="Swashbuckle.AspNetCore.SwaggerUi" Version="10.3.1" />
-		<PackageReference Include="System.Drawing.Common" Version="10.0.14" />
+		<PackageReference Include="NLog.Web.AspNetCore" Version="6.3.0" />
+		<PackageReference Include="RavenDB.Client" Version="7.2.11" />
+		<PackageReference Include="Swashbuckle.AspNetCore.SwaggerUi" Version="11.0.1" />
+		<PackageReference Include="System.Drawing.Common" Version="11.0.1" />
 	</ItemGroup>
 
 	<ItemGroup>

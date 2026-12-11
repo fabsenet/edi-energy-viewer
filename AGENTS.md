@@ -6,7 +6,7 @@ A web application that displays EDI (Electronic Data Interchange) energy documen
 
 **Two-project solution:**
 
-- `EdiEnergyViewer.Server` — ASP.NET Core (.NET 10) REST API + static file host
+- `EdiEnergyViewer.Server` — ASP.NET Core (.NET 11) REST API + static file host
 - `edienergyviewer.client` — Vue 3 + TypeScript SPA (Vite, Vuetify 4)
 
 **Data store: RavenDB**

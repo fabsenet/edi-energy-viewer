@@ -16,7 +16,7 @@ jobs:
     steps:
       - task: UseDotNet@2
         inputs:
-          version: 10.x
+          version: 11.x
 
       - task: NuGetToolInstaller@1
         inputs:
