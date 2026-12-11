@@ -39,7 +39,7 @@ public class EdiDocuments_ContainedMessageTypes : AbstractIndexCreationTask<EdiD
     {
         Map = ediDocs => from ediDoc in ediDocs
                          where ediDoc.ContainedMessageTypes != null
-                         from messageType in ediDoc.ContainedMessageTypes
+                         from messageType in ediDoc.ContainedMessageTypes!
                          select new Result()
                          {
                              MessageType = messageType

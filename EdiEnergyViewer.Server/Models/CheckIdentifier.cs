@@ -3,5 +3,5 @@
 public class CheckIdentifier
 {
     public int Identifier { get; set; }
-    public List<string> EdiDocIds { get; set; }
+    public required List<string> EdiDocIds { get; set; }
 }

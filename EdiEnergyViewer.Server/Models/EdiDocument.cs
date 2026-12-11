@@ -2,10 +2,10 @@
 
 public record EdiDocument
 {
-    public string Id { get; set; }
-    public string DocumentName { get; set; }
-    public string DocumentUri { get; set; }
-    public string MirrorUri { get; set; }
+    public required string Id { get; set; }
+    public required string DocumentName { get; set; }
+    public required string DocumentUri { get; set; }
+    public required string MirrorUri { get; set; }
     public DateTime ValidFrom { get; set; }
     public DateTime? ValidTo { get; set; }
     public bool IsMig { get; set; }
@@ -15,23 +15,23 @@ public record EdiDocument
     public bool IsStromUndOderGas { get; set; }
     public string[]? ContainedMessageTypes { get; set; }
     public bool IsGeneralDocument { get; set; }
-    public string MessageTypeVersion { get; set; }
+    public required string MessageTypeVersion { get; set; }
     public DateTime DocumentDate { get; set; }
-    public string BdewProcess { get; set; }
-    public string DocumentNameRaw { get; set; }
-    public string Filename { get; set; }
+    public required string BdewProcess { get; set; }
+    public required string DocumentNameRaw { get; set; }
+    public required string Filename { get; set; }
     public bool IsLatestVersion { get; set; }
 
-    public Dictionary<int, List<int>> CheckIdentifier { get; set; }
+    public required Dictionary<int, List<int>> CheckIdentifier { get; set; }
 }
 
 public record EdiDocumentSlim
 {
     public required string Id { get; set; }
-    public string DocumentName { get; set; }
-    public string DocumentNameRaw { get; set; }
-    public string DocumentUri { get; set; }
-    public string MirrorUri { get; set; }
+    public required string DocumentName { get; set; }
+    public required string DocumentNameRaw { get; set; }
+    public required string DocumentUri { get; set; }
+    public required string MirrorUri { get; set; }
 
     public required List<XmlDocumentSlim> XmlDocuments { get; set; }
     public required DateTime ValidFrom { get; set; }
@@ -41,11 +41,11 @@ public record EdiDocumentSlim
     public bool IsAhb { get; set; }
     public string[]? ContainedMessageTypes { get; set; }
     public bool IsGeneralDocument { get; set; }
-    public string MessageTypeVersion { get; set; }
+    public required string MessageTypeVersion { get; set; }
     public DateTime DocumentDate { get; set; }
-    public string BdewProcess { get; set; }
+    public required string BdewProcess { get; set; }
     public bool IsLatestVersion { get; set; }
-    public string Filename { get; set; }
+    public required string Filename { get; set; }
 
 
     public List<CheckidentiferWithStats>? CheckIdentifiersWithStats { get; set; }
